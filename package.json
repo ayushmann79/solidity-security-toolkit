@@ -1,0 +1,34 @@
+{
+  "name": "@security-toolkit/contracts",
+  "version": "0.4.0",
+  "description": "Reusable, audited-as-it-grows Solidity security primitives: access control, ownership, pausability, reentrancy guards, rate limiting, and timelocks.",
+  "license": "MIT",
+  "files": [
+    "src/**/*.sol",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ayushmann79/solidity-security-toolkit.git"
+  },
+  "keywords": [
+    "solidity",
+    "smart-contracts",
+    "security",
+    "access-control",
+    "foundry",
+    "ethereum"
+  ],
+  "scripts": {
+    "build": "forge build",
+    "test": "forge test",
+    "test:ffi": "forge test --ffi",
+    "coverage": "forge coverage",
+    "fmt": "forge fmt",
+    "lint": "forge fmt --check && slither ."
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

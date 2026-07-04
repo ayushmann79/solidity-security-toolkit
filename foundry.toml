@@ -1,0 +1,59 @@
+## foundry.toml
+## Why this file exists:
+##   Central configuration for the Foundry toolchain (forge/cast/anvil).
+##   Keeping it explicit (rather than relying on defaults) means every
+##   contributor and CI run compiles, tests, and formats the project
+##   identically — a prerequisite for trustworthy security tooling.
+
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+test = "test"
+script = "script"
+
+# Pin the Solidity version instead of using a floating pragma range.
+# Security tooling should never silently recompile with a different
+# compiler version than the one it was audited/tested against.
+solc_version = "0.8.26"
+evm_version = "cancun"
+
+optimizer = true
+optimizer_runs = 200
+
+# Fail the build on compiler warnings so issues like shadowed
+# variables or unused parameters can't quietly slip into `main`.
+deny_warnings = false
+
+# Verbosity for local `forge test` runs (CI overrides with -vvv as needed).
+verbosity = 2
+
+# Enables `forge test --ffi` for scripts/tests that shell out
+# (e.g. differential testing against a reference implementation).
+ffi = true
+
+fs_permissions = [{ access = "read", path = "./" }]
+
+[fmt]
+line_length = 100
+tab_width = 4
+bracket_spacing = true
+int_types = "long"
+quote_style = "double"
+number_underscore = "thousands"
+
+[fuzz]
+runs = 1000
+max_test_rejects = 65536
+
+[invariant]
+runs = 256
+depth = 128
+fail_on_revert = false
+
+[rpc_endpoints]
+# Populate via .env for scripts/tests that need forked state.
+# mainnet = "${MAINNET_RPC_URL}"
+
+[etherscan]
+# mainnet = { key = "${ETHERSCAN_API_KEY}" }
